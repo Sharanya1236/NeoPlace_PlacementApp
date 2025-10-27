@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Hub - Your Career Companion</title>
+
+    <!-- Modern Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" rel="stylesheet">
+    <!-- Icons: Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        /* --- CSS RESET & MODERN STYLING --- */
+        :root {
+            --primary-color: #7c3aed;
+            --primary-hover: #6d28d9;
+            --sidebar-bg: #111827;
+            --content-bg: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --border-color: #e5e7eb;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--content-bg);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        .hidden { display: none !important; }
+
+        /* --- HERO & LOGIN PAGE STYLES --- */
+        .fullscreen-page {
+            min-height: 100vh;
+            color: white;
+            background: linear-gradient(rgba(20, 20, 40, 0.7), rgba(20, 20, 40, 0.7)), url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?q=80&w=1974&auto=format&fit=crop') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+        }
+        .hero-nav { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 3rem; }
+        .hero-logo { font-size: 1.5rem; font-weight: 700; }
+        .hero-nav-links { display: flex; gap: 2rem; }
+        .hero-nav-links a { color: white; text-decoration: none; font-weight: 500; }
+        .btn { padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; font-size: 1rem; cursor: pointer; transition: all 0.2s ease; border: none; }
+        .btn-primary { background-color: var(--primary-color); color: white; }
+        .btn-primary:hover { background-color: var(--primary-hover); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+        
+        .hero-content-wrapper { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2rem; }
+        .hero-title { font-size: 3.5rem; font-weight: 700; margin-bottom: 1rem; line-height: 1.2; }
+        .hero-subtitle { font-size: 1.2rem; max-width: 600px; margin-bottom: 2.5rem; opacity: 0.9; }
+        .hero-cta { font-size: 1.1rem; padding: 1rem 2.5rem; }
+        
+        #loginPage { align-items: center; justify-content: center; }
+        .form-container { background-color: white; padding: 2.5rem; border-radius: 12px; max-width: 400px; width: 90%; position: relative; box-shadow: var(--shadow-lg); color: var(--text-dark); }
+        .form-container h2 { text-align: center; margin-bottom: 1.5rem; }
+        .form-container form { display: flex; flex-direction: column; gap: 1rem; }
+        .form-container input { padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 8px; font-size: 1rem; }
+        .form-container .full { width: 100%; }
+        .form-container .muted { text-align: center; margin-top: 1rem; color: var(--text-light); }
+        .form-container a { color: var(--primary-color); text-decoration: none; font-weight: 600; }
+        .form-container a:hover { text-decoration: underline; }
+        .back-to-home { position: absolute; top: 1rem; left: 1rem; font-size: 1.5rem; color: #aaa; text-decoration: none; }
+
+        /* --- DASHBOARD LAYOUT --- */
+        #appContainer { display: flex; min-height: 100vh; }
+        .sidebar { width: 260px; background-color: var(--sidebar-bg); color: #d1d5db; padding: 1.5rem; display: flex; flex-direction: column; }
+        .sidebar-header { display: flex; align-items: center; gap: 0.75rem; font-size: 1.5rem; font-weight: 600; color: white; margin-bottom: 2.5rem; }
+        .sidebar-header i { font-size: 2rem; color: var(--primary-color); }
+        .nav-list { list-style: none; flex-grow: 1; }
+        .nav-item { display: flex; align-items: center; gap: 1rem; padding: 0.8rem 1rem; border-radius: 8px; cursor: pointer; font-weight: 500; margin-bottom: 0.5rem; transition: all 0.2s ease; }
+        .nav-item i { font-size: 1.25rem; }
+        .nav-item:hover { background-color: #1f2937; color: white; }
+        .nav-item.active { background-color: var(--primary-color); color: white; font-weight: 600; }
+        
+        .main-content { flex: 1; display: flex; flex-direction: column; }
+        .topbar { background-color: var(--card-bg); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); }
+        #topPageTitle { font-size: 1.5rem; font-weight: 600; }
+        .page-wrapper { padding: 2rem; }
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+        .card { background-color: var(--card-bg); border-radius: 12px; padding: 1.5rem; border: 1px solid var(--border-color); box-shadow: var(--shadow); transition: all 0.2s ease-in-out; }
+        .card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); cursor: pointer; }
+        .card h3 { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem; display:flex; align-items:center; gap:0.5rem;}
+        .card p { color: var(--text-light); line-height: 1.5; }
+        .back-button { display: inline-flex; align-items: center; gap: 0.5rem; background: none; border: none; font-size: 1rem; font-weight: 600; color: var(--text-light); cursor: pointer; margin-bottom: 1.5rem; }
+        .detail-card { margin-bottom: 1.5rem; }
+        .detail-card h2 { font-size: 1.25rem; margin-bottom: 1rem; border-bottom: 2px solid var(--primary-color); padding-bottom: 0.5rem; }
+        .detail-item { margin-bottom: 1rem; }
+        .detail-item h4 { font-size: 1rem; font-weight: 600; margin-bottom: 0.25rem; }
+        .detail-item p { color: var(--text-light); }
+        .chat-container { display: flex; flex-direction: column; height: calc(100vh - 150px); background: var(--card-bg); border-radius: 12px; box-shadow: var(--shadow); }
+        .chat-messages { flex: 1; padding: 1.5rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem; }
+        .chat-message { max-width: 75%; padding: 0.75rem 1rem; border-radius: 12px; line-height: 1.5; }
+        .chat-message.user { background-color: var(--primary-color); color: white; align-self: flex-end; border-bottom-right-radius: 0; }
+        .chat-message.assistant { background-color: #e5e7eb; color: var(--text-dark); align-self: flex-start; border-bottom-left-radius: 0; }
+        .chat-input-area { border-top: 1px solid var(--border-color); padding: 1rem; }
+        #ai-chat-input { width: 100%; padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid var(--border-color); font-size: 1rem; }
+        /* ADD this CSS to the end of your <style> tag */
+
+/* --- NEW: CODING PROBLEM PAGE STYLES --- */
+.problem-container {
+    display: grid;
+    grid-template-columns: 1fr; /* Default to 1 column for mobile */
+    gap: 2rem;
+}
+
+/* Use 2 columns on larger screens */
+@media (min-width: 1024px) {
+    .problem-container {
+        grid-template-columns: 1fr 1fr;
+        height: calc(100vh - 150px);
+    }
+}
+
+.problem-description, .problem-editor {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 1.5rem;
+    overflow-y: auto;
+}
+
+#code-editor {
+    width: 100%;
+    min-height: 250px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1rem;
+    font-family: 'Fira Code', monospace; /* A good font for coding */
+    font-size: 0.9rem;
+    resize: vertical;
+    margin-top: 1rem;
+}
+
+.editor-controls {
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#submission-result {
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: 8px;
+    background: #eee;
+    font-family: 'Fira Code', monospace;
+}
+
+/* Style for accepted answer */
+.result-Accepted {
+    color: var(--success-color);
+    font-weight: 700;
+}
+
+/* Style for wrong answer */
+.result-Wrong-Answer {
+    color: var(--error-color);
+    font-weight: 700;
+}
+/* --- NEW: MOCK INTERVIEW BOOKING STYLES --- */
+.booking-container { max-width: 900px; margin: auto; }
+.slot-day { margin-bottom: 2rem; }
+.slot-day h4 { font-size: 1.2rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; }
+.slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 1rem; }
+.slot-button {
+    padding: 0.75rem;
+    border: 2px solid var(--primary-color);
+    background: transparent;
+    color: var(--primary-color);
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.slot-button:hover { background: var(--primary-color); color: white; }
+/* --- NEW: LEADERBOARD PAGE STYLES --- */
+.leaderboard-container { max-width: 800px; margin: auto; background: var(--card-bg); border-radius: 12px; padding: 2rem; box-shadow: var(--shadow); }
+.leaderboard-table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }
+.leaderboard-table th, .leaderboard-table td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid var(--border-color); }
+.leaderboard-table th { font-weight: 600; color: var(--text-light); font-size: 0.9rem; text-transform: uppercase; }
+.leaderboard-table td.rank { font-weight: 700; width: 50px; text-align: center; }
+.leaderboard-table td.score { font-weight: 600; text-align: right; }
+.leaderboard-table tr:last-child td { border-bottom: none; }
+.leaderboard-table tr:nth-child(even) { background-color: #f9fafb; }
+
+    </style>
+</head>
+<body>
+
+    <!-- SECTION 1: HERO LANDING PAGE -->
+    <div id="heroPage" class="fullscreen-page">
+        <nav class="hero-nav">
+            <div class="hero-logo">Placement Hub</div>
+            <div class="hero-nav-links">
+                <a href="#">Features</a>
+                <a href="#">About</a>
+            </div>
+            <button id="dashboardBtn" class="btn btn-primary">Go to Dashboard</button>
+        </nav>
+        <div class="hero-content-wrapper">
+            <h1 class="hero-title">Welcome to NoePlace</h1>
+            <p class="hero-subtitle">Where AI meets Career Dreams</p>
+            <button id="startPracticingBtn" class="btn btn-primary hero-cta">Start Practicing Now</button>
+        </div>
+    </div>
+
+    <!-- SECTION 2: NEW FULLSCREEN LOGIN/SIGNUP PAGE -->
+    <div id="loginPage" class="fullscreen-page hidden">
+        <div class="form-container">
+            <a href="#" id="backToHomeBtn" class="back-to-home" title="Back to Home">‹</a>
+            <div id="loginFormDiv">
+                <h2>Sign In</h2>
+                <form id="loginForm">
+                    <input id="loginEmail" type="email" placeholder="Email" required />
+                    <input id="loginPassword" type="password" placeholder="Password" required />
+                    <button type="submit" class="btn btn-primary full">Login</button>
+                </form>
+                <p class="muted">Don't have an account? <a href="#" id="showSignup">Create one</a></p>
+            </div>
+            <div id="signupFormDiv" class="hidden">
+                <h2>Create Account</h2>
+                <form id="signupForm">
+                    <input id="signupUsername" type="text" placeholder="Username" required />
+                    <input id="signupEmail" type="email" placeholder="Email" required />
+                    <input id="signupPassword" type="password" placeholder="Password" required />
+                    <button type="submit" class="btn btn-primary full">Sign Up</button>
+                </form>
+                <p class="muted">Already have an account? <a href="#" id="showLogin">Sign In</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 3: MAIN APPLICATION DASHBOARD -->
+    <div id="appContainer" class="hidden">
+        <aside class="sidebar">
+            <div class="sidebar-header"><i class="ph-bold ph-student"></i><span>Placement Hub</span></div>
+            <ul class="nav-list">
+                <li data-page="dashboard" class="nav-item active"><i class="ph-bold ph-house"></i> Dashboard</li>
+                <li data-page="courses" class="nav-item"><i class="ph-bold ph-books"></i> Courses</li>
+                <li data-page="companies" class="nav-item"><i class="ph-bold ph-buildings"></i> Companies</li>
+                <li data-page="coding" class="nav-item"><i class="ph-bold ph-code"></i> Coding Practice</li>
+                <li data-page="ai" class="nav-item"><i class="ph-bold ph-robot"></i> AI Assistant</li>
+                <li data-page="ats" class="nav-item"><i class="ph-bold ph-file-text"></i> ATS Checker</li>
+                <li data-page="leaderboard" class="nav-item"><i class="ph-bold ph-trophy"></i> Leaderboard</li>
+                <li data-page="mock" class="nav-item"><i class="ph-bold ph-microphone"></i> Mock Interviews</li>
+            </ul>
+            <div id="logoutBtn" class="nav-item" style="margin-top: auto;"><i class="ph-bold ph-sign-out"></i> Logout</div>
+        </aside>
+        <main class="main-content">
+            <header class="topbar"><h1 id="topPageTitle">Dashboard</h1></header>
+            <section id="pageWrapper" class="page-wrapper"></section>
+        </main>
+    </div>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- Element References ---
+        const heroPage = document.getElementById('heroPage');
+        const loginPage = document.getElementById('loginPage');
+        const appContainer = document.getElementById('appContainer');
+        const dashboardBtn = document.getElementById('dashboardBtn');
+        const startPracticingBtn = document.getElementById('startPracticingBtn');
+        const backToHomeBtn = document.getElementById('backToHomeBtn');
+        const loginFormDiv = document.getElementById('loginFormDiv');
+        const signupFormDiv = document.getElementById('signupFormDiv');
+        const showSignup = document.getElementById('showSignup');
+        const showLogin = document.getElementById('showLogin');
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+        const pageWrapper = document.getElementById('pageWrapper');
+        const topPageTitle = document.getElementById('topPageTitle');
+        const logoutBtn = document.getElementById('logoutBtn');
+        
+        // --- API & State Management ---
+        const API_URL = 'http://localhost:3000'; // <-- SINGLE, CORRECT API URL
+        let allCompaniesData = [], allCoursesData = [], allProblemsData = [];
+
+        // --- Helper Functions ---
+        const setToken = (token) => localStorage.setItem('authToken', token);
+        const getToken = () => localStorage.getItem('authToken');
+        const clearToken = () => localStorage.removeItem('authToken');
+
+        // --- UI Control ---
+        const showHero = () => { heroPage.classList.remove('hidden'); loginPage.classList.add('hidden'); appContainer.classList.add('hidden'); };
+        const showLoginPage = () => { heroPage.classList.add('hidden'); loginPage.classList.remove('hidden'); appContainer.classList.add('hidden'); };
+        const showDashboard = () => { heroPage.classList.add('hidden'); loginPage.classList.add('hidden'); appContainer.classList.remove('hidden'); loadPage('dashboard'); };
+
+        // --- Page Loader / "Router" ---
+        async function loadPage(pageId) {
+            if (!pageId) return;// Prevents errors
+            window.location.hash = pageId;
+            document.querySelectorAll('.nav-item[data-page]').forEach(item => {
+                item.classList.toggle('active', item.dataset.page === pageId);
+            });
+            const pageTitle = pageId.charAt(0).toUpperCase() + pageId.slice(1).replace('-', ' ');
+            topPageTitle.textContent = pageTitle;
+            pageWrapper.innerHTML = `<h4>Loading...</h4>`;
+
+            switch (pageId) {
+                case 'dashboard': renderDashboardHome(); break;
+                case 'companies': await fetchCompanies(); renderCompanies(allCompaniesData); break;
+                case 'courses': await fetchCourses(); renderCourses(allCoursesData); break;
+                case 'coding': await fetchProblems(); renderProblems(allProblemsData); break;
+                case 'ai': renderAiChat(); break;
+                case 'ats': renderAtsChecker(); break;
+                case 'mock': renderMockInterviewPage(); break; 
+                case 'mock': renderMockInterviewPage(); break; 
+
+// --- START: LEADERBOARD BLOCK ---
+case 'leaderboard': { // Use curly braces for block scope
+    pageWrapper.innerHTML = `
+      <h1 id="pageTitle">Leaderboard</h1>
+      <div id="leaderboard-content" style="margin-top: 20px;">
+        <h4 style="text-align: center;">Loading Leaderboard...</h4>
+      </div>
+    `;
+    // Immediately call the function to fetch the data
+    loadLeaderboardData();  
+    break; // Add the break statement
+}
+// --- END: LEADERBOARD BLOCK ---
+
+default: 
+    pageWrapper.innerHTML = `<h2>${pageTitle}</h2><p>This page is under construction.</p>`;
+    break;
+}
+        }
+
+        // --- Data Fetching ---
+        async function fetchData(endpoint) {
+            try {
+                const res = await fetch(`${API_URL}${endpoint}`, { headers: { 'x-auth-token': getToken() } });
+                if (!res.ok) throw new Error(`Could not fetch data from ${endpoint}. Status: ${res.status}`);
+                return await res.json();
+            } catch (error) {
+                console.error('Fetch error:', error);
+                pageWrapper.innerHTML = `<p style="color:red;">Error loading data. Please check if the backend server is running and the endpoint is correct.</p>`;
+                return [];
+            }
+        }
+
+        async function fetchCompanies() { if (allCompaniesData.length === 0) allCompaniesData = await fetchData('/api/companies'); }
+        async function fetchCourses() { if (allCoursesData.length === 0) allCoursesData = await fetchData('/api/courses'); }
+        async function fetchProblems() { if (allProblemsData.length === 0) allProblemsData = await fetchData('/api/problems'); }
+
+        // --- Content Rendering ---
+        function renderDashboardHome() {
+            pageWrapper.innerHTML = `
+                <div class="hero-section" style="text-align:center; padding: 2rem 0;">
+                    <h1>Welcome Back! <span style="color:var(--primary-color);">Let's Get You Prepared.</span></h1>
+                </div>
+                <div class="card-grid">
+                    <div class="card" data-page="courses"><h3><i class="ph-bold ph-books"></i> Comprehensive Courses</h3><p>Structured learning paths for all core subjects.</p></div>
+                    <div class="card" data-page="companies"><h3><i class="ph-bold ph-buildings"></i> Company Guides</h3><p>Detailed insights and past questions for top recruiters.</p></div>
+                    <div class="card" data-page="ai"><h3><i class="ph-bold ph-robot"></i> AI Assistant</h3><p>Your personal mentor for doubt solving and career advice.</p></div>
+                </div>`;
+            pageWrapper.querySelectorAll('.card[data-page]').forEach(card => {
+                card.addEventListener('click', () => loadPage(card.dataset.page));
+            });
+        }
+
+        function renderCompanies(data) {
+            if (!data || data.length === 0) { pageWrapper.innerHTML = '<h2>No companies found.</h2>'; return; }
+            pageWrapper.innerHTML = '<div class="card-grid"></div>';
+            const grid = pageWrapper.querySelector('.card-grid');
+            data.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `<h3>${item.name || 'Unnamed Company'}</h3><p>${(item.description || 'No description available.').substring(0, 100)}...</p>`;
+                card.addEventListener('click', () => showCompanyDetails(item._id));
+                grid.appendChild(card);
+            });
+        }
+        
+        function renderCourses(data) {
+             if (!data || data.length === 0) { pageWrapper.innerHTML = '<h2>No courses found.</h2>'; return; }
+            pageWrapper.innerHTML = '<div class="card-grid"></div>';
+            const grid = pageWrapper.querySelector('.card-grid');
+            data.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `<h3>${item.title || 'Untitled Course'}</h3><p>${(item.description || 'No description available.').substring(0, 100)}...</p>`;
+                card.addEventListener('click', () => showCourseDetails(item._id));
+                grid.appendChild(card);
+            });
+        }
+
+        function renderProblems(data) {
+            if (!data || data.length === 0) { pageWrapper.innerHTML = '<h2>No coding problems found.</h2>'; return; }
+            pageWrapper.innerHTML = '<div class="card-grid"></div>';
+            const grid = pageWrapper.querySelector('.card-grid');
+            data.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `<h3>${item.title || 'Untitled Problem'}</h3><p>Difficulty: ${item.difficulty || 'Not specified'}</p>`;
+                card.addEventListener('click', () => showProblemDetails(item._id));
+                grid.appendChild(card);
+            });
+        }
+        
+        function renderAiChat() {
+            pageWrapper.innerHTML = `
+                <div class="chat-container">
+                    <div class="chat-messages" id="chat-messages-area">
+                        <div class="chat-message assistant">Hello! I'm your AI Assistant. Ask me anything.</div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" id="ai-chat-input" placeholder="Ask about the interview process for TCS...">
+                    </div>
+                </div>`;
+            document.getElementById('ai-chat-input').addEventListener('keypress', e => {
+                if (e.key === 'Enter' && e.target.value.trim()) handleAiChat(e.target);
+            });
+        }
+
+        function renderAtsChecker() {
+             pageWrapper.innerHTML = `
+                <div class="card" style="max-width: 600px; margin: auto;">
+                    <h3>Upload Your Resume (PDF only)</h3>
+                    <p>Get instant feedback on your resume's ATS compatibility.</p>
+                    <input type="file" id="resume-input" accept=".pdf" style="margin-top: 20px; font-size: 16px;">
+                 </div>
+                <div id="ats-results" style="margin-top: 20px; max-width: 600px; margin: 20px auto;"></div>
+            `;
+            document.getElementById('resume-input').addEventListener('change', handleResumeUpload);
+        }
+
+        async function handleResumeUpload(event) {
+            const file = event.target.files[0];
+            const resultsDiv = document.getElementById('ats-results');
+            if (!file) return;
+            resultsDiv.innerHTML = '<h4>Analyzing...</h4>';
+            const formData = new FormData();
+            formData.append('resume', file); 
+            try {
+                const res = await fetch(`${API_URL}/api/resume/check`, {
+                    method: 'POST',
+                    headers: { 'x-auth-token': getToken() },
+                    body: formData
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.message || 'Failed to analyze resume.');
+                let feedbackHTML = `<div class="card"><h3>Analysis Complete! Score: ${data.score}/100</h3><ul style="padding-left: 20px; text-align: left;">`;
+                (data.feedback || []).forEach(item => { 
+                    feedbackHTML += `<li style="margin-bottom: 8px;">${item}</li>`; 
+                });
+                feedbackHTML += '</ul></div>';
+                resultsDiv.innerHTML = feedbackHTML;
+            } catch (error) {
+                resultsDiv.innerHTML = `<p style="color:red;">Error: ${error.message}</p>`;
+            }
+        }
+        
+        function showCompanyDetails(companyId) {
+            const item = allCompaniesData.find(c => c._id === companyId);
+            if (!item) return;
+            const questionsByCategory = {};
+            if (item.previousQuestions) {
+                item.previousQuestions.forEach(q => {
+                    if (!questionsByCategory[q.category]) questionsByCategory[q.category] = [];
+                    questionsByCategory[q.category].push(q);
+                });
+            }
+            let questionsHTML = '';
+            for (const category in questionsByCategory) {
+                questionsHTML += `<h4>${category} Questions</h4>`;
+                questionsByCategory[category].forEach(q => {
+                    questionsHTML += `<div class="qa-item"><p><strong>Q:</strong> ${q.question}</p><p><strong>A:</strong> code>${q.answer}</code></p></div>`;
+                });
+            }
+            pageWrapper.innerHTML = `
+                <button class="back-button">← Back to Companies</button>
+                <div class="company-wrapper">
+                    <h2>${item.name}</h2>
+                    <p class="company-description">${item.description}</p>
+                    <div class="card"><h3>Placement Rounds</h3><ul>${(item.rounds || []).map(round => `<li>${round}</li>`).join('')}</ul></div>
+                    <div class="card"><h3>Topics to Prepare</h3>${(item.topics || []).map(topic => `<div><h4>${topic.category}</h4><p>${topic.subjects.join(', ')}</p></div>`).join('')}</div>
+                    <div class="card"><h3>Sample Interview Questions</h3>${questionsHTML || '<p>No questions available.</p>'}</div>
+                </div>
+            `;
+            pageWrapper.querySelector('.back-button').addEventListener('click', () => loadPage('companies'));
+        }
+
+        function showCourseDetails(courseId) {
+            const course = allCoursesData.find(c => c._id === courseId);
+            if (!course) {
+                loadPage('courses');
+                return;
+            }
+            
+            let topicsHTML = '';
+            if (course.topics && Array.isArray(course.topics)) {
+                course.topics.forEach(topic => {
+                    topicsHTML += `<div class="details-category"><h4>${topic.category}</h4>`;
+                    if (topic.details && Array.isArray(topic.details)) {
+                        topic.details.forEach(detail => {
+                            topicsHTML += `<div class="details-item"><p class="details-name">${detail.name}</p><p class="details-desc">${detail.description}</p></div>`;
+                        });
+                    }
+                    topicsHTML += `</div>`;
+                });
+            }
+
+            let resourcesHTML = '';
+            if (course.online_resources) {
+                if (course.online_resources.websites && Array.isArray(course.online_resources.websites)) {
+                    resourcesHTML += `<div class="details-category"><h4>Websites</h4>`;
+                    course.online_resources.websites.forEach(site => {
+                        resourcesHTML += `<div class="details-item"><a href="${site.link}" target="_blank" class="details-link">${site.name}</a><p class="details-desc">${site.description}</p></div>`;
+                    });
+                    resourcesHTML += `</div>`;
+                }
+                if (course.online_resources.youtube_channels && Array.isArray(course.online_resources.youtube_channels)) {
+                    resourcesHTML += `<div class="details-category"><h4>YouTube Channels</h4>`;
+                    course.online_resources.youtube_channels.forEach(channel => {
+                        resourcesHTML += `<div class="details-item"><a href="${channel.link}" target="_blank" class="details-link">${channel.name}</a><p class="details-desc">${channel.description}</p></div>`;
+                    });
+                    resourcesHTML += `</div>`;
+                }
+            }
+
+            topPageTitle.textContent = course.title; 
+            pageWrapper.innerHTML = `
+                <button class="back-button">← Back to Courses</button>
+                <div class="details-wrapper">
+                    <h1>${course.title}</h1>
+                    <p class="details-main-description">${course.description}</p>
+                    <div class="card"><h3>Topics Covered</h3>${topicsHTML || '<p>No topics listed for this course.</p>'}</div>
+                    <div class="card"><h3>Online Resources</h3>${resourcesHTML || '<p>No resources listed for this course.</p>'}</div>
+                </div>
+            `;
+            pageWrapper.querySelector('.back-button').addEventListener('click', () => loadPage('courses'));
+        }
+
+        function showProblemDetails(id) {
+            const problem = allProblemsData.find(p => p._id === id);
+            if (!problem) return;
+            topPageTitle.textContent = problem.title;
+
+            pageWrapper.innerHTML = `
+                <button class="back-button"><i class="ph ph-arrow-left"></i> Back to Problems</button>
+                <div class="problem-container">
+                    <div class="problem-description">
+                        <h1>${problem.title}</h1>
+                        <p><strong>Difficulty:</strong> ${problem.difficulty}</p>
+                        <hr style="margin: 1rem 0;">
+                        <p>${problem.description}</p>
+                        <br>
+                        <h3>Example:</h3>
+                        <pre style="background:#eee; padding:1rem; border-radius:8px;"><code>Input: ${problem.testCases[0].input}\nOutput: ${problem.testCases[0].output}</code></pre>
+                    </div>
+                    <div class="problem-editor">
+                        <h3>Your Solution</h3>
+                        <div class="editor-controls">
+                            <select id="language-select" class="btn">
+                                <option value="javascript">JavaScript</option>
+                                <option value="python">Python</option>
+                                <option value="java">Java</option>
+                                <option value="c++">C++</option>
+                            </select>
+                            <button id="submit-code-btn" class="btn btn-primary">Submit Code</button>
+                        </div>
+                        <textarea id="code-editor" rows="20" placeholder="Write your code here..."></textarea>
+                        <div id="submission-result">
+                            <p>Submission status will appear here.</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            pageWrapper.querySelector('.back-button').addEventListener('click', () => loadPage('coding'));
+            pageWrapper.querySelector('#submit-code-btn').addEventListener('click', () => handleCodeSubmission(problem._id));
+        }
+
+        async function handleCodeSubmission(problemId) {
+            const code = document.getElementById('code-editor').value;
+            const language = document.getElementById('language-select').value;
+            const resultDiv = document.getElementById('submission-result');
+
+            if (!code.trim()) {
+                resultDiv.innerHTML = '<p style="color: var(--error-color);">Please write some code before submitting.</p>';
+                return;
+            }
+            resultDiv.innerHTML = '<h4>Submitting...</h4>';
+            try {
+                const res = await fetch(`${API_URL}/api/submissions`, {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'x-auth-token': getToken()
+                    },
+                    body: JSON.stringify({ problemId, code, language })
+                });
+
+                const result = await res.json();
+                if (!res.ok) throw new Error(result.message || 'Submission failed');
+                const statusClass = result.status.replace(/\s+/g, '-');
+                resultDiv.innerHTML = `
+                    <h4>Result: <span class="result-${statusClass}">${result.status}</span></h4>
+                    <pre style="background:#eee; padding:1rem; border-radius:8px; margin-top:0.5rem; white-space: pre-wrap;"><code>${result.output || 'No output.'}</code></pre>
+                `;
+                resultDiv.querySelector('span').className = `result-${statusClass}`;
+            } catch (error) {
+                resultDiv.innerHTML = `<p style="color:var(--error-color);">Error: ${error.message}</p>`;
+            }
+        }
+
+        // REPLACE your old handleAiChat function with this one
+
+async function handleAiChat(inputElement) {
+    const message = inputElement.value;
+    const endpoint = '/api/chat'; 
+    const chatArea = document.getElementById('chat-messages-area');
+    
+    // Display user message (unchanged)
+    const userMsg = document.createElement('div');
+    userMsg.className = 'chat-message user';
+    userMsg.textContent = message;
+    chatArea.appendChild(userMsg);
+    inputElement.value = '';
+    chatArea.scrollTop = chatArea.scrollHeight;
+
+    // Add a temporary "thinking" message
+    const thinkingMsg = document.createElement('div');
+    thinkingMsg.className = 'chat-message assistant';
+    thinkingMsg.innerHTML = '<i>Thinking...</i>'; // Use innerHTML for italics
+    chatArea.appendChild(thinkingMsg);
+    chatArea.scrollTop = chatArea.scrollHeight;
+
+    try {
+        const res = await fetch(`${API_URL}${endpoint}`, { 
+            method: 'POST', 
+            headers: { 'Content-Type': 'application/json', 'x-auth-token': getToken() }, 
+            body: JSON.stringify({ message }) 
+        });
+        
+        // Remove the "thinking" message
+        chatArea.removeChild(thinkingMsg); 
+        
+        if (!res.ok) throw new Error('AI service error.');
+        const data = await res.json();
+        
+        // --- NEW: Basic Markdown Rendering ---
+        let formattedResponse = data.response;
+        // 1. Replace **bold** with <b>bold</b> tags
+        formattedResponse = formattedResponse.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>');
+        // 2. Replace newline characters (\n) with <br> tags for line breaks
+        formattedResponse = formattedResponse.replace(/\n/g, '<br>');
+        // (You could add more rules here for lists *, etc. if needed)
+        // --- END OF NEW CODE ---
+
+        const assistantMsg = document.createElement('div');
+        assistantMsg.className = 'chat-message assistant';
+        // Use innerHTML to render the <br> and <b> tags
+        assistantMsg.innerHTML = formattedResponse; 
+        chatArea.appendChild(assistantMsg);
+        chatArea.scrollTop = chatArea.scrollHeight;
+
+    } catch (error) {
+        // Also remove thinking message on error
+        if (chatArea.contains(thinkingMsg)) {
+             chatArea.removeChild(thinkingMsg);
+        }
+        
+        const errorMsg = document.createElement('div');
+        errorMsg.className = 'chat-message assistant';
+        errorMsg.innerHTML = '<i style="color:var(--error-color);">Sorry, the AI Assistant is unavailable. Please try again later.</i>';
+        chatArea.appendChild(errorMsg);
+        chatArea.scrollTop = chatArea.scrollHeight;
+        console.error("AI Chat Error:", error); // Log the actual error
+    }
+}
+        // --- MOCK INTERVIEW FUNCTIONS (NOW CORRECTLY PLACED INSIDE) ---
+        async function renderMockInterviewPage() {
+            pageWrapper.innerHTML = `
+                <div class="booking-container">
+                    <h2>Book a Mock Interview Slot</h2>
+                    <p class="text-light" style="margin-bottom: 2rem;">Select an available time slot below to schedule a one-on-one mock interview with an expert.</p>
+                    <div id="slots-area"><h4>Loading available slots...</h4></div>
+                </div>
+            `;
+            
+            try {
+                const slots = await fetchData('/api/get-interviews');
+                displaySlots(slots);
+            } catch (error) {
+                document.getElementById('slots-area').innerHTML = '<p style="color:red;">Could not load interview slots. Please try again later.</p>';
+                console.error("The fetch for interview slots failed:", error);
+            }
+        }
+
+        function displaySlots(slots) {
+            const slotsArea = document.getElementById('slots-area');
+            if (!slots || slots.length === 0) {
+                slotsArea.innerHTML = '<p>Sorry, no interview slots are available at the moment. Please check back later.</p>';
+                return;
+            }
+
+            const slotsByDay = slots.reduce((acc, slot) => {
+                const date = new Date(slot.startTime).toLocaleDateString('en-IN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Kolkata' });
+                if (!acc[date]) acc[date] = [];
+                acc[date].push(slot);
+                return acc;
+            }, {});
+
+            let html = '';
+            for (const date in slotsByDay) {
+                html += `<div class="slot-day"><h4>${date}</h4><div class="slot-grid">`;
+                slotsByDay[date].forEach(slot => {
+                    const time = new Date(slot.startTime).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' });
+                    html += `<button class="slot-button" data-slot-id="${slot._id}">${time}</button>`;
+                });
+                html += `</div></div>`;
+            }
+            slotsArea.innerHTML = html;
+
+            slotsArea.querySelectorAll('.slot-button').forEach(button => {
+                button.addEventListener('click', () => handleSlotBooking(button.dataset.slotId));
+            });
+        }
+
+        async function handleSlotBooking(slotId) {
+            const time = document.querySelector(`[data-slot-id="${slotId}"]`).textContent;
+            if (!confirm(`Are you sure you want to book the slot at ${time}?`)) {
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API_URL}/api/bookings`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'x-auth-token': getToken() },
+                    body: JSON.stringify({ slotId })
+                });
+
+                if (!res.ok) {
+                    const errorData = await res.json();
+                    throw new Error(errorData.message || 'Booking failed.');
+                }
+
+                alert('Slot booked successfully! You will receive a confirmation and meeting link via email from the admin.');
+                loadPage('mock'); // Refresh the page to show updated slots
+
+            } catch (error) {
+                alert(`Error: ${error.message}`);
+            }
+        }
+        // PASTE THIS NEW FUNCTION AFTER handleSlotBooking()
+
+async function renderLeaderboardPage() {
+    pageWrapper.innerHTML = `
+        <div class="leaderboard-container">
+            <h2><i class="ph-bold ph-trophy" style="color: gold;"></i> Coding Practice Leaderboard</h2>
+            <p class="text-light" style="margin-bottom: 1rem;">Top 50 users based on problems solved.</p>
+            <div id="leaderboard-content"><h4>Loading leaderboard...</h4></div>
+        </div>
+    `;
+
+    try {
+        const leaderboardData = await fetchData('/api/leaderboard'); // Fetch data from the new route
+        displayLeaderboard(leaderboardData);
+    } catch (error) {
+        document.getElementById('leaderboard-content').innerHTML = '<p style="color:red;">Could not load leaderboard data. Please try again later.</p>';
+        console.error("Leaderboard fetch failed:", error);
+    }
+}
+
+function displayLeaderboard(data) {
+    const contentDiv = document.getElementById('leaderboard-content');
+    if (!data || data.length === 0) {
+        contentDiv.innerHTML = '<p>No leaderboard data available yet. Start solving problems!</p>';
+        return;
+    }
+
+    let tableHTML = `
+        <table class="leaderboard-table">
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Username</th>
+                    <th>Problems Solved</th>
+                </tr>
+            </thead>
+            <tbody>
+    `;
+
+    data.forEach((user, index) => {
+        tableHTML += `
+            <tr>
+                <td class="rank">${index + 1}</td>
+                <td>${user.username}</td>
+                <td class="score">${user.totalQuestionsSolved}</td>
+            </tr>
+        `;
+    });
+
+    tableHTML += `
+            </tbody>
+        </table>
+    `;
+    contentDiv.innerHTML = tableHTML;
+}
+
+        // --- REAL AUTHENTICATION LOGIC ---
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            try {
+                const res = await fetch(`${API_URL}/api/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.message || 'Login failed');
+                setToken(data.token);
+                showDashboard();
+                loginForm.reset();
+            } catch (error) {
+                alert(`Login Error: ${error.message}`);
+            }
+        });
+
+        signupForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('signupUsername').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            try {
+                const res = await fetch(`${API_URL}/api/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, email, password })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.message || 'Signup failed');
+                alert('Signup successful! Please log in.');
+                showLogin.click();
+                signupForm.reset();
+            } catch (error) {
+                alert(`Signup Error: ${error.message}`);
+            }
+        });
+
+        // --- Event Listeners Setup ---
+        dashboardBtn.addEventListener('click', showLoginPage);
+        startPracticingBtn.addEventListener('click', showLoginPage);
+        backToHomeBtn.addEventListener('click', showHero);
+        showSignup.addEventListener('click', (e) => { e.preventDefault(); loginFormDiv.classList.add('hidden'); signupFormDiv.classList.remove('hidden'); });
+        showLogin.addEventListener('click', (e) => { e.preventDefault(); signupFormDiv.classList.add('hidden'); loginFormDiv.classList.remove('hidden'); });
+        
+        document.querySelectorAll('.nav-item[data-page]').forEach(item => { 
+            item.addEventListener('click', () => loadPage(item.dataset.page)); 
+        });
+        
+        logoutBtn.addEventListener('click', () => { 
+            clearToken(); 
+            showHero(); 
+        });
+
+       // REPLACE your old init function with this one
+
+function init() {
+    const token = getToken();
+    const hash = window.location.hash.substring(1); // Get the page ID from the URL hash (e.g., "mock")
+
+    if (token) {
+        // If logged in AND there's a valid page ID in the hash, load that page
+        if (hash && ['dashboard', 'courses', 'companies', 'coding', 'ai', 'ats', 'mock', 'leaderboard'].includes(hash)) {
+            showDashboard(); // Show the main app container
+            loadPage(hash);  // Load the specific page from the hash
+        } else {
+            // Otherwise (no hash or invalid hash), just load the dashboard
+            showDashboard(); 
+        }
+    } else {
+        // If not logged in, show the hero page
+        showHero();
+    }
+}
+// --- PASTE THESE TWO FUNCTIONS INSIDE THE DOMContentLoaded LISTENER ---
+// --- RIGHT BEFORE THE init() FUNCTION ---
+
+async function loadLeaderboardData() {
+    const contentDiv = document.getElementById('leaderboard-content');
+    const token = getToken(); // Re-use your existing getToken helper
+
+    try {
+        // Corrected fetch URL syntax and error message syntax
+        const response = await fetch(`${API_URL}/api/leaderboard`, { 
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+                'x-auth-token': token 
+            }
+        });
+        
+        if (!response.ok) {
+            if (response.status === 401) {
+                throw new Error("Unauthorized. Please log in again.");
+            }
+            // Corrected error message syntax
+            throw new Error(`Server returned status ${response.status}.`); 
+        }
+
+        const leaderboardData = await response.json();
+        
+        renderLeaderboardTable(leaderboardData, contentDiv); 
+
+    } catch (error) {
+        console.error("Leaderboard load error:", error);
+        // Corrected error message syntax
+        contentDiv.innerHTML = `<h3 style="color: red; text-align: center;">Error: ${error.message}. Ensure backend is running.</h3>`;
+    }
+}
+
+function renderLeaderboardTable(users, container) {
+    if (!users || users.length === 0) {
+        container.innerHTML = '<h3 style="text-align: center;">No one has solved any questions yet! Be the first!</h3>';
+        return;
+    }
+
+    // Using CSS classes defined earlier
+    let html = `
+        <div class="leaderboard-container"> 
+            <table class="leaderboard-table">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Username</th>
+                        <th>Problems Solved</th>
+                    </tr>
+                </thead>
+                <tbody>
+    `;
+
+    users.forEach((user, index) => {
+        const rank = index + 1;
+        html += `
+            <tr>
+                <td class="rank">#${rank}</td>
+                <td>${user.username}</td>
+                <td class="score">${user.totalQuestionsSolved}</td>
+            </tr>
+        `;
+    });
+
+    html += '</tbody></table></div>'; 
+    container.innerHTML = html;
+}
+init();
+}); // Keep this line to run the function
+</script>
+
+
+    
